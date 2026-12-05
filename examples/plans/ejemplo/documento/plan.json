@@ -1,0 +1,31 @@
+{
+  "title": "Un ejemplo en español",
+  "summary": "Un documento corto con un video, para oír la voz en español.",
+  "lang": "es-ES",
+  "overview": "Guía",
+  "videos": [
+    {
+      "id": "voz",
+      "track": "0",
+      "title": "La voz cambia con el idioma",
+      "tagline": "Este plan dice lang: es-ES, así que lo narra una voz en español.",
+      "scenes": [
+        { "kind": "title", "say": ["Este video lo narra una voz en español, porque el plan dice que su idioma es el español."] },
+        {
+          "kind": "bullets",
+          "title": "Cómo elige la voz",
+          "items": [
+            { "t": "El idioma del plan", "s": "El campo lang de plan.json." },
+            { "t": "Las voces del sistema", "s": "Las que tu navegador ofrece para ese idioma." },
+            { "t": "Tu elección", "s": "Debajo del video puedes elegir otra; se recuerda." }
+          ],
+          "say": [
+            "Primero mira el idioma del plan.",
+            "Después busca, entre las voces de tu sistema, una de ese idioma.",
+            "Y si prefieres otra, la eliges debajo del video, y se recuerda para la próxima vez."
+          ]
+        }
+      ]
+    }
+  ]
+}

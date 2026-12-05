@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* One dark theme. The semantic tokens generate utilities such as bg-surface,
+   text-muted and border-border. */
+@theme {
+  --color-background: #000000;
+  --color-surface: #161616;
+  --color-surface-raised: #242424;
+  --color-foreground: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-border: #2a2a2a;
+  --color-border-strong: #3f3f46;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+  /* Text on a plan group's own colour (a video's badge). The plans' group colours are light. */
+  --color-on-track: #000000;
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Quoted selections of comment threads (web/src/doc/quotes.ts, CSS Custom Highlight API). */
+::highlight(planb-quote) {
+  background-color: rgb(250 204 21 / 0.28);
+  color: inherit;
+}
+
+/* Jumps to an anchor land below the fixed header. */
+html {
+  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+}
