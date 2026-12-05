@@ -1,0 +1,212 @@
+{
+  "title": "A tour of Plan B",
+  "summary": "What Plan B does, how a video is narrated, and how you and an agent talk about a plan.",
+  "lang": "en-US",
+  "overview": "Tour",
+  "speech": [["\\bplan\\.json\\b", "plan dot json"], ["\\bCLI\\b", "C L I"]],
+  "tracks": {
+    "0": { "name": "Overview", "color": "#e9eef6" },
+    "1": { "name": "How it works", "color": "#2dd4bf" },
+    "2": { "name": "Staying safe", "color": "#f59e0b" }
+  },
+  "phases": [
+    { "id": "W1", "track": "1", "short": "Narration" },
+    { "id": "W2", "track": "1", "short": "Threads" },
+    { "id": "S1", "track": "2", "short": "Local only" }
+  ],
+  "services": {
+    "server": { "label": "Plan B server", "cap": "127.0.0.1:4320" },
+    "page": { "label": "Browser page" },
+    "voice": { "label": "System voice" },
+    "cli": { "label": "Agent CLI" }
+  },
+  "hosts": [
+    { "id": "pc", "label": "Your computer", "sub": "everything runs here", "svcs": ["server", "page", "voice", "cli"] }
+  ],
+  "videos": [
+    {
+      "id": "tour",
+      "track": "0",
+      "title": "What Plan B is",
+      "tagline": "Plans explained in short animated videos that your browser narrates.",
+      "scenes": [
+        {
+          "kind": "title",
+          "say": ["Welcome to Plan B. This short video is itself a plan, written in a JSON file and played by your browser."]
+        },
+        {
+          "kind": "bullets",
+          "title": "What you get",
+          "items": [
+            { "t": "Animated plans", "s": "Each video is a list of scenes; each scene draws one idea." },
+            { "t": "A voice from your system", "s": "The browser speaks every line. No audio files, no rendering." },
+            { "t": "Comments where they belong", "s": "On a line of a video, a block of a document, or a selection." },
+            { "t": "An agent that answers", "s": "It reads your threads and replies from the command line." }
+          ],
+          "say": [
+            "Every video is a list of scenes, and every scene draws one idea.",
+            "The voice comes from your own system, through the browser. Nothing is recorded or rendered.",
+            "You can comment on a line of a video, on a block of a document, or on any text you select.",
+            "And an agent, working in your project, reads those threads and answers them."
+          ]
+        },
+        {
+          "kind": "flow",
+          "title": "How the parts fit",
+          "cols": 4,
+          "rows": 2,
+          "nodes": [
+            { "id": "json", "label": "plan.json", "sub": "scenes and lines", "col": 0, "row": 0, "at": 0 },
+            { "id": "server", "label": "Local server", "sub": "reads the folder", "col": 1, "row": 0, "at": 0 },
+            { "id": "page", "label": "Page", "sub": "plays the scenes", "col": 2, "row": 0, "at": 1 },
+            { "id": "voice", "label": "Voice", "sub": "speechSynthesis", "col": 3, "row": 0, "at": 1, "tone": "ok" },
+            { "id": "threads", "label": "Threads", "sub": "your comments", "col": 2, "row": 1, "at": 2 },
+            { "id": "agent", "label": "Agent", "sub": "plan-b threads", "col": 1, "row": 1, "at": 2, "tone": "info" }
+          ],
+          "edges": [
+            { "from": "json", "to": "server" },
+            { "from": "server", "to": "page" },
+            { "from": "page", "to": "voice" },
+            { "from": "page", "to": "threads", "label": "you write" },
+            { "from": "threads", "to": "agent", "label": "it answers", "dashed": true }
+          ],
+          "say": [
+            "A plan is a folder with a plan dot json file. The local server reads it directly: there is nothing to build.",
+            "The page plays the scenes, and the browser's voice says each line.",
+            "What you write goes into threads, and the agent answers them through the server."
+          ]
+        },
+        {
+          "kind": "terminal",
+          "title": "Getting started",
+          "header": "terminal",
+          "lines": [
+            { "t": "$ pnpm install", "at": 0 },
+            { "t": "$ pnpm plan-b init", "at": 0 },
+            { "t": "2 example plan(s) in ./workspace/plans", "c": "dim", "at": 0 },
+            { "t": "$ pnpm start", "at": 1 },
+            { "t": "Plan B on http://127.0.0.1:4320", "c": "ok", "at": 1 }
+          ],
+          "say": [
+            "Install, then copy the examples into your workspace.",
+            "Start it, and open the address it prints. It only listens on your own machine."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "track": "1",
+      "title": "How a video is narrated",
+      "tagline": "The voice sets the pace: the picture waits for it.",
+      "needs": [],
+      "scenes": [
+        { "kind": "title", "say": ["Here is how the picture and the voice stay together."] },
+        {
+          "kind": "gantt",
+          "title": "One line, two clocks",
+          "total": 10,
+          "panels": [
+            {
+              "label": "The voice is quicker",
+              "tone": "ok",
+              "rows": [
+                { "label": "picture", "bars": [{ "t": "estimated line", "a": 0, "b": 6 }] },
+                { "label": "voice", "bars": [{ "t": "spoken", "a": 0, "b": 4.5 }] }
+              ],
+              "note": "the picture plays on"
+            },
+            {
+              "label": "The voice is slower",
+              "tone": "warn",
+              "rows": [
+                { "label": "picture", "bars": [{ "t": "estimated line", "a": 0, "b": 6 }, { "t": "waits", "a": 6, "b": 8, "kind": "wait" }] },
+                { "label": "voice", "bars": [{ "t": "spoken", "a": 0, "b": 8 }] }
+              ],
+              "note": "the picture pauses"
+            }
+          ],
+          "say": [
+            "Each line gets a length estimated from its text. When the voice finishes early, the picture simply plays on.",
+            "When the voice takes longer, the picture pauses at the end of the line, and goes on as soon as the voice is done."
+          ]
+        },
+        {
+          "kind": "cards",
+          "title": "The player's rules",
+          "cards": [
+            { "h": "Pause", "t": "Pausing stops the voice." },
+            { "h": "Seek", "t": "Jumping somewhere says that line again from its start." },
+            { "h": "Speed", "t": "The speed changes the voice and the picture together.", "tone": "info" },
+            { "h": "No voices", "t": "Some browsers have none: the video plays with captions.", "tone": "warn" }
+          ],
+          "say": [
+            "Pausing stops the voice, and jumping to another moment says that line again from its start.",
+            "The speed control changes both. And if your browser has no voices at all, the video still plays, with its captions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "track": "1",
+      "title": "Talking about a plan",
+      "tagline": "Threads on lines, blocks and selections, answered by an agent.",
+      "needs": ["W1"],
+      "scenes": [
+        {
+          "kind": "table",
+          "title": "Where a comment sits",
+          "cols": ["On", "Pinned to", "Survives edits by"],
+          "widths": "1fr 1.2fr 1.6fr",
+          "rows": [
+            { "cells": ["A video", "scene and line", "line numbers, not seconds"], "at": 0 },
+            { "cells": ["A document block", "a hash of the block", "finding the closest block"], "at": 1 },
+            { "cells": ["A selection", "the quoted text", "its text and its sides"], "at": 1 }
+          ],
+          "say": [
+            "A comment on a video is pinned to a scene and a line, not to a second, so it keeps its place when timing changes.",
+            "A comment on a document sits on a block, or on the exact text you selected inside it."
+          ]
+        },
+        {
+          "kind": "map",
+          "title": "This plan's phases",
+          "steps": [{ "on": ["W1"] }, { "on": ["W1", "W2"] }, { "on": ["W1", "W2", "S1"] }],
+          "say": [
+            "This tour has three phases. The first explained the narration.",
+            "This one is about threads.",
+            "And the last one is about staying safe."
+          ]
+        },
+        {
+          "kind": "images",
+          "title": "What you see",
+          "items": [{ "src": "home.jpg", "cap": "The home page: every project, newest first", "at": 0 }],
+          "say": ["The home page lists every plan of every project, with how many questions wait for you."]
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "track": "2",
+      "title": "Local and careful",
+      "tagline": "It listens on your machine only, and an agent cannot delete anything.",
+      "needs": [],
+      "scenes": [
+        {
+          "kind": "machines",
+          "title": "Everything on one machine",
+          "steps": [
+            { "svc": { "server": { "run": ["listens on 127.0.0.1"] }, "page": { "run": ["same origin only"] } } },
+            { "svc": { "server": { "run": ["listens on 127.0.0.1"] }, "cli": { "run": ["token from data/"] } }, "banner": { "tone": "ok", "text": "The agent can answer, never delete." } }
+          ],
+          "say": [
+            "The server listens on your own machine only, and refuses requests that come from other sites.",
+            "The agent uses a token kept in the workspace. It can answer threads and tickets, but it cannot delete anything."
+          ]
+        }
+      ]
+    }
+  ]
+}

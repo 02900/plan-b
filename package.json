@@ -1,0 +1,44 @@
+{
+  "name": "plan-b",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Plans explained in animated videos the browser narrates, with comment threads and tickets, on your own machine.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "plan-b": "cli/plan-b.ts"
+  },
+  "scripts": {
+    "build": "vite build --config web/vite.config.ts",
+    "dev": "vite --config web/vite.config.ts",
+    "serve": "node server/server.ts",
+    "start": "vite build --config web/vite.config.ts && node server/server.ts",
+    "plan-b": "node cli/plan-b.ts",
+    "typecheck": "tsc -p .",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "@remotion/player": "4.0.547",
+    "lucide-react": "1.83.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remotion": "4.0.547",
+    "unified": "11.0.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.0"
+  }
+}
